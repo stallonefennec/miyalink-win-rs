@@ -1,0 +1,8 @@
+target/
+src-tauri/target/
+src-tauri/gen/schemas/
+dist/
+release-assets/
+*.log
+.DS_Store
+Thumbs.db

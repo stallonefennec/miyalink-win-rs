@@ -19,7 +19,7 @@
           </div>
           <div class="brand-meta">
             <div class="brand-name headline">MiyaLink</div>
-            <div class="brand-ver mono" id="sidebarVersion">Windows · v0.6.0</div>
+            <div class="brand-ver mono" id="sidebarVersion">Windows · v0.6.1</div>
           </div>
         </div>
 
@@ -95,6 +95,16 @@
             <button type="button" class="btn-update-pill hidden" id="restartUpdateBtn" title="下载最新版本并自动重启">
               <span class="pill-dot"></span>
               <span class="mono" id="restartUpdateLabel">Restart to Update</span>
+            </button>
+            <button type="button" class="btn btn-paper" id="themeToggleBtn" title="切换白天 / 黑夜主题" aria-label="切换白天或黑夜主题">
+              <svg class="ico-xs" id="themeSunIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+              </svg>
+              <svg class="ico-xs hidden" id="themeMoonIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>
+              </svg>
+              <span id="themeToggleLabel">夜间</span>
             </button>
             <button type="button" class="btn btn-paper" id="quickSpeedtestBtn">测速与分流</button>
             <div class="segmented" id="routingSegmented" role="tablist" aria-label="代理模式">
@@ -476,7 +486,17 @@
               </div>
               <div class="info-box">
                 <div class="min-w-0">
-                  <div class="toggle-title">MiyaLink Desktop <span class="mono" id="aboutVersion">v0.6.0</span></div>
+                  <div class="toggle-title">界面外观主题</div>
+                  <div class="muted-sm">支持日间暖纸（Light）与夜间暗岩（Dark）实时切换并自动记忆</div>
+                </div>
+                <div class="segmented" id="settingsThemeSegmented" role="tablist" aria-label="界面主题">
+                  <button type="button" class="seg-btn active" data-theme="light">白天</button>
+                  <button type="button" class="seg-btn" data-theme="dark">黑夜</button>
+                </div>
+              </div>
+              <div class="info-box">
+                <div class="min-w-0">
+                  <div class="toggle-title">MiyaLink Desktop <span class="mono" id="aboutVersion">v0.6.1</span></div>
                   <div class="muted-sm" id="updateMsg">Rust + Tauri v2 · Claude Editorial 离线 UI</div>
                 </div>
                 <button type="button" class="btn btn-paper btn-sm" id="checkUpdateBtn">检查更新</button>

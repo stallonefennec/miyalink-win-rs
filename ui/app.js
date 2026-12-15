@@ -34,7 +34,7 @@
       last_latency_ms: null,
       hysteria_ready: false,
       hysteria_path: null,
-      version: "0.6.0",
+      version: "0.6.1",
     },
     settings: {
       listen_port: 7749,
@@ -52,6 +52,7 @@
     searchQuery: "",
     pendingUpdate: null,
     connectError: false,
+    theme: "light",
     rxHistory: new Array(20).fill(0),
     txHistory: new Array(20).fill(0),
   };
@@ -130,9 +131,28 @@
     });
   }
 
+  function applyTheme(theme) {
+    const next = theme === "dark" ? "dark" : "light";
+    state.theme = next;
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem("miyalink_theme", next);
+    } catch {}
+    const isDark = next === "dark";
+    const lbl = $("themeToggleLabel");
+    if (lbl) lbl.textContent = isDark ? "白天" : "夜间";
+    const sun = $("themeSunIcon");
+    const moon = $("themeMoonIcon");
+    if (sun) sun.classList.toggle("hidden", !isDark);
+    if (moon) moon.classList.toggle("hidden", isDark);
+    document.querySelectorAll("#settingsThemeSegmented .seg-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.theme === next);
+    });
+  }
+
   function renderStatus() {
     const st = state.status;
-    const ver = st.version || "0.6.0";
+    const ver = st.version || "0.6.1";
     $("sidebarVersion").textContent = `Windows · v${ver}`;
     $("aboutVersion").textContent = `v${ver}`;
 
@@ -525,6 +545,14 @@
     $("quickSpeedtestBtn").addEventListener("click", () => switchTab("speedtest"));
     $("metricLatencyCard").addEventListener("click", () => switchTab("speedtest"));
 
+    // Theme toggle (Overview header + Settings segmented)
+    $("themeToggleBtn").addEventListener("click", () => {
+      applyTheme(state.theme === "dark" ? "light" : "dark");
+    });
+    document.querySelectorAll("#settingsThemeSegmented .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyTheme(btn.dataset.theme));
+    });
+
     // Crimson "Restart to Update" pill
     $("restartUpdateBtn").addEventListener("click", async () => {
       if (!state.pendingUpdate || !state.pendingUpdate.download_url) return;
@@ -816,6 +844,18 @@
   }
 
   async function init() {
+    try {
+      const savedTheme = localStorage.getItem("miyalink_theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        applyTheme(savedTheme);
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        applyTheme("dark");
+      } else {
+        applyTheme("light");
+      }
+    } catch {
+      applyTheme("light");
+    }
     bindEvents();
     if (hasTauri) {
       try {

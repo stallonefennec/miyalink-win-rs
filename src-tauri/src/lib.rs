@@ -166,10 +166,9 @@ impl AppState {
     }
 
     async fn disconnect_internal(&self, app: Option<&AppHandle>) -> Result<(), String> {
-        let mut old_session = None;
-        {
+        let old_session = {
             let mut guard = self.inner.lock().await;
-            old_session = guard.session.take();
+            let taken = guard.session.take();
             guard.connecting = false;
             if let Err(e) = guard.sysproxy.restore() {
                 if let Some(a) = app {
@@ -183,7 +182,8 @@ impl AppState {
                     );
                 }
             }
-        }
+            taken
+        };
         if let Some(mut sess) = old_session {
             sess.proxy_server.stop();
             if let Some(mut hy2) = sess.hysteria.take() {

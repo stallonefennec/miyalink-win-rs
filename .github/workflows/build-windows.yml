@@ -76,8 +76,7 @@ jobs:
           if ($LASTEXITCODE -eq 0) {
             gh release upload $tag dist-win/* --clobber
           } else {
-            gh release create $tag dist-win/* `
-              --title "MiyaLink $tag (Windows x64)" `
-              --notes "MiyaLink $tag: Claude Editorial Style UI rewrite + full Rust/Tauri v2 core (MiyaWire, Hysteria2, SOCKS5/HTTP, smart split-routing, speedtest, auto-update)." `
-              --target main
+            $title = "MiyaLink $tag (Windows x64)"
+            $notes = "MiyaLink $tag (light/dark theme toggle + Claude Editorial Style UI + full Rust/Tauri v2 core)."
+            gh release create $tag dist-win/* --title $title --notes $notes --target main
           }

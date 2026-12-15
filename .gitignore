@@ -6,3 +6,4 @@ release-assets/
 *.log
 .DS_Store
 Thumbs.db
+releases/

@@ -49,8 +49,9 @@ jobs:
       - name: Collect deliverables
         shell: pwsh
         run: |
+          $ver = (Select-String -Path "src-tauri/Cargo.toml" -Pattern '^version\s*=\s*"([^"]+)"' | Select-Object -First 1).Matches.Groups[1].Value
           New-Item -ItemType Directory -Force -Path dist-win | Out-Null
-          Copy-Item "src-tauri/target/release/miyalink.exe" "dist-win/MiyaLink-v0.5.0-win-x64-portable.exe"
+          Copy-Item "src-tauri/target/release/miyalink.exe" "dist-win/MiyaLink-v$ver-win-x64-portable.exe"
           Get-ChildItem "src-tauri/target/release/bundle/nsis/*.exe" -ErrorAction SilentlyContinue | ForEach-Object {
             Copy-Item $_.FullName "dist-win/"
           }

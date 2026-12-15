@@ -520,6 +520,27 @@ html, body {
   color: var(--danger);
 }
 
+.btn-update-red {
+  background: #DC2626;
+  border-color: #EF4444;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.btn-update-red:hover:not(:disabled) {
+  background: #B91C1C;
+}
+
+.metric-card.clickable {
+  cursor: pointer;
+  transition: background 100ms ease-out, border-color 100ms ease-out;
+}
+
+.metric-card.clickable:hover {
+  background: var(--surface-hover);
+  border-color: rgba(244, 244, 245, 0.22);
+}
+
 .btn-sm {
   padding: 4px 9px;
   font-size: 12px;

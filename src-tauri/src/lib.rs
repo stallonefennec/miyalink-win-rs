@@ -887,16 +887,68 @@ async fn check_bridge_status(state: State<'_, AppState>) -> Result<BridgeStatus,
     }
 }
 
+async fn build_http_client(
+    state: &AppState,
+    timeout_secs: u64,
+    prefer_proxy: bool,
+) -> Result<reqwest::Client, String> {
+    let mut builder = reqwest::Client::builder()
+        .timeout(Duration::from_secs(timeout_secs))
+        .user_agent(format!("MiyaLink/{}", APP_VERSION));
+    if prefer_proxy {
+        let proxy_port = {
+            let guard = state.inner.lock().await;
+            guard.session.as_ref().map(|s| s.listen_port)
+        };
+        if let Some(port) = proxy_port {
+            if let Ok(p) = reqwest::Proxy::all(format!("http://127.0.0.1:{}", port)) {
+                builder = builder.proxy(p);
+            }
+        }
+    } else {
+        builder = builder.no_proxy();
+    }
+    builder.build().map_err(|e| e.to_string())
+}
+
+fn is_newer_version(latest: &str, current: &str) -> bool {
+    let parse = |s: &str| -> Vec<u64> {
+        s.trim_start_matches('v')
+            .split('.')
+            .map(|p| p.parse::<u64>().unwrap_or(0))
+            .collect()
+    };
+    let a = parse(latest);
+    let b = parse(current);
+    let max_len = a.len().max(b.len());
+    for i in 0..max_len {
+        let av = *a.get(i).unwrap_or(&0);
+        let bv = *b.get(i).unwrap_or(&0);
+        if av != bv {
+            return av > bv;
+        }
+    }
+    false
+}
+
 #[tauri::command]
-async fn check_updates() -> Result<UpdateCheckResult, String> {
-    let client = reqwest::Client::builder()
-        .timeout(Duration::from_secs(6))
-        .user_agent("MiyaLink/0.5.0")
-        .build()
-        .map_err(|e| e.to_string())?;
+async fn check_updates(state: State<'_, AppState>) -> Result<UpdateCheckResult, String> {
     let url = "https://api.github.com/repos/stallonefennec/miyalink-win-rs/releases/latest";
-    match client.get(url).send().await {
-        Ok(resp) if resp.status().is_success() => {
+    let mut resp_opt = None;
+
+    for prefer_proxy in [true, false] {
+        if let Ok(client) = build_http_client(state.inner(), 8, prefer_proxy).await {
+            if let Ok(resp) = client.get(url).send().await {
+                if resp.status().is_success() {
+                    resp_opt = Some(resp);
+                    break;
+                }
+            }
+        }
+    }
+
+    match resp_opt {
+        Some(resp) => {
             let val: serde_json::Value = resp.json().await.map_err(|e| e.to_string())?;
             let tag = val
                 .get("tag_name")
@@ -908,12 +960,30 @@ async fn check_updates() -> Result<UpdateCheckResult, String> {
                 .get("html_url")
                 .and_then(|v| v.as_str())
                 .map(|s| s.to_string());
-            let has_update = !tag.is_empty() && tag != APP_VERSION;
+            let download_url = val
+                .get("assets")
+                .and_then(|a| a.as_array())
+                .and_then(|arr| {
+                    arr.iter().find_map(|item| {
+                        let name = item.get("name").and_then(|n| n.as_str())?;
+                        if name.to_ascii_lowercase().contains("portable")
+                            && name.to_ascii_lowercase().ends_with(".exe")
+                        {
+                            item.get("browser_download_url")
+                                .and_then(|u| u.as_str())
+                                .map(|s| s.to_string())
+                        } else {
+                            None
+                        }
+                    })
+                });
+            let has_update = !tag.is_empty() && is_newer_version(&tag, APP_VERSION);
             Ok(UpdateCheckResult {
                 current_version: APP_VERSION.to_string(),
                 latest_version: if tag.is_empty() { None } else { Some(tag.clone()) },
                 has_update,
                 release_url: html_url,
+                download_url,
                 message: if has_update {
                     format!("发现新版本 v{}", tag)
                 } else {
@@ -921,14 +991,107 @@ async fn check_updates() -> Result<UpdateCheckResult, String> {
                 },
             })
         }
-        _ => Ok(UpdateCheckResult {
+        None => Ok(UpdateCheckResult {
             current_version: APP_VERSION.to_string(),
             latest_version: None,
             has_update: false,
             release_url: Some("https://github.com/stallonefennec/miyalink-win-rs/releases".into()),
+            download_url: None,
             message: format!("当前版本 v{}（暂未获取到远端发布信息）", APP_VERSION),
         }),
     }
+}
+
+#[tauri::command]
+async fn download_and_restart_update(
+    download_url: String,
+    app: AppHandle,
+    state: State<'_, AppState>,
+) -> Result<(), String> {
+    if download_url.trim().is_empty() {
+        return Err("缺少新版下载地址".into());
+    }
+    state
+        .push_log(Some(&app), "INFO", format!("正在下载新版本: {}", download_url))
+        .await;
+
+    let mut bytes_opt = None;
+    let mut last_err = String::new();
+    for prefer_proxy in [true, false] {
+        match build_http_client(state.inner(), 180, prefer_proxy).await {
+            Ok(client) => match client.get(&download_url).send().await {
+                Ok(resp) if resp.status().is_success() => match resp.bytes().await {
+                    Ok(b) if b.len() > 2_000_000 => {
+                        bytes_opt = Some(b);
+                        break;
+                    }
+                    Ok(b) => last_err = format!("下载文件体积异常 ({} bytes)", b.len()),
+                    Err(e) => last_err = e.to_string(),
+                },
+                Ok(resp) => last_err = format!("HTTP {}", resp.status()),
+                Err(e) => last_err = e.to_string(),
+            },
+            Err(e) => last_err = e,
+        }
+    }
+
+    let bytes = bytes_opt.ok_or_else(|| format!("下载更新包失败: {}", last_err))?;
+    let current_exe = std::env::current_exe().map_err(|e| format!("获取当前程序路径失败: {}", e))?;
+    let parent_dir = current_exe
+        .parent()
+        .ok_or_else(|| "无法确定程序所在目录".to_string())?;
+    let staged_exe = parent_dir.join("MiyaLink.update.new.exe");
+
+    std::fs::write(&staged_exe, &bytes).map_err(|e| format!("写入更新文件失败: {}", e))?;
+    state
+        .push_log(
+            Some(&app),
+            "INFO",
+            format!("更新包下载完成 ({:.1} MB)，正在断开代理并重启更新...", bytes.len() as f64 / 1048576.0),
+        )
+        .await;
+
+    // Cleanly disconnect and restore system proxy before exiting
+    let _ = state.disconnect_internal(Some(&app)).await;
+
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        let pid = std::process::id();
+        let script_path = std::env::temp_dir().join(format!("miyalink_update_{}.cmd", pid));
+        let cur_str = current_exe.display().to_string();
+        let new_str = staged_exe.display().to_string();
+        let script = format!(
+            "@echo off\r\n\
+             setlocal\r\n\
+             :waitloop\r\n\
+             tasklist /FI \"PID eq {pid}\" 2>NUL | find /I \"{pid}\" >NUL\r\n\
+             if not errorlevel 1 (\r\n\
+               timeout /t 1 /nobreak >NUL\r\n\
+               goto waitloop\r\n\
+             )\r\n\
+             move /Y \"{new_str}\" \"{cur_str}\" >NUL 2>&1\r\n\
+             if errorlevel 1 (\r\n\
+               timeout /t 1 /nobreak >NUL\r\n\
+               move /Y \"{new_str}\" \"{cur_str}\" >NUL 2>&1\r\n\
+             )\r\n\
+             start \"\" \"{cur_str}\"\r\n\
+             del \"%~f0\" >NUL 2>&1\r\n",
+            pid = pid,
+            new_str = new_str,
+            cur_str = cur_str
+        );
+        std::fs::write(&script_path, script).map_err(|e| format!("写入更新脚本失败: {}", e))?;
+        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+        std::process::Command::new("cmd")
+            .args(["/C", &script_path.display().to_string()])
+            .creation_flags(CREATE_NO_WINDOW)
+            .spawn()
+            .map_err(|e| format!("启动更新脚本失败: {}", e))?;
+    }
+
+    app.exit(0);
+    Ok(())
 }
 
 fn spawn_telemetry_ticker(app: AppHandle, state: AppState) {
@@ -1032,6 +1195,7 @@ pub fn run() {
             clear_logs,
             check_bridge_status,
             check_updates,
+            download_and_restart_update,
         ])
         .build(tauri::generate_context!())
         .expect("error while building MiyaLink Tauri application");

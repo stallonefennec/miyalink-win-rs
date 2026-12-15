@@ -34,7 +34,7 @@
       last_latency_ms: null,
       hysteria_ready: false,
       hysteria_path: null,
-      version: "0.5.0",
+      version: "0.5.1",
     },
     settings: {
       listen_port: 7749,
@@ -48,6 +48,7 @@
     nodes: [],
     logs: [],
     activeTab: "overview",
+    pendingUpdate: null,
   };
 
   const $ = (id) => document.getElementById(id);
@@ -294,6 +295,26 @@
     }
   }
 
+  async function checkUpdatesSilent(notifyWhenLatest = false) {
+    try {
+      const res = await invoke("check_updates");
+      $("updateMsg").textContent = res.message;
+      if (res.has_update && res.download_url) {
+        state.pendingUpdate = res;
+        $("restartUpdateLabel").textContent = `v${res.latest_version} · Restart to Update`;
+        $("restartUpdateBtn").classList.remove("hidden");
+      } else {
+        state.pendingUpdate = null;
+        $("restartUpdateBtn").classList.add("hidden");
+      }
+      if (notifyWhenLatest || res.has_update) {
+        showToast(res.message, "ok");
+      }
+    } catch (e) {
+      if (notifyWhenLatest) showToast(String(e), "err");
+    }
+  }
+
   async function handleDownloadHy2(btn) {
     const oldText = btn.textContent;
     btn.disabled = true;
@@ -356,6 +377,27 @@
         showToast(`已复制 http://${addr}`, "ok");
       } catch {
         showToast(`代理地址: http://${addr}`, "ok");
+      }
+    });
+
+    // Quick speedtest shortcuts on Overview
+    $("quickSpeedtestBtn").addEventListener("click", () => switchTab("speedtest"));
+    $("metricLatencyCard").addEventListener("click", () => switchTab("speedtest"));
+
+    // Red "Restart to Update" button on Overview
+    $("restartUpdateBtn").addEventListener("click", async () => {
+      if (!state.pendingUpdate || !state.pendingUpdate.download_url) return;
+      const btn = $("restartUpdateBtn");
+      btn.disabled = true;
+      $("restartUpdateLabel").textContent = "正在下载新版本...";
+      try {
+        await invoke("download_and_restart_update", {
+          downloadUrl: state.pendingUpdate.download_url,
+        });
+      } catch (e) {
+        btn.disabled = false;
+        $("restartUpdateLabel").textContent = `v${state.pendingUpdate.latest_version} · Restart to Update`;
+        showToast(String(e), "err");
       }
     });
 
@@ -590,15 +632,8 @@
     $("checkUpdateBtn").addEventListener("click", async () => {
       const btn = $("checkUpdateBtn");
       btn.disabled = true;
-      try {
-        const res = await invoke("check_updates");
-        $("updateMsg").textContent = res.message;
-        showToast(res.message, "ok");
-      } catch (e) {
-        showToast(String(e), "err");
-      } finally {
-        btn.disabled = false;
-      }
+      await checkUpdatesSilent(true);
+      btn.disabled = false;
     });
 
     $("copyLogsBtn").addEventListener("click", async () => {
@@ -656,6 +691,9 @@
         if (p.download_mbps != null) $("stDown").textContent = `${p.download_mbps} Mbps`;
         if (p.upload_mbps != null) $("stUp").textContent = `${p.upload_mbps} Mbps`;
       });
+
+      // Silent auto-check for updates on startup
+      setTimeout(() => checkUpdatesSilent(false), 1800);
     }
 
     renderStatus();

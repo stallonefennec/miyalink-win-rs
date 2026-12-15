@@ -224,5 +224,6 @@ pub struct UpdateCheckResult {
     pub latest_version: Option<String>,
     pub has_update: bool,
     pub release_url: Option<String>,
+    pub download_url: Option<String>,
     pub message: String,
 }

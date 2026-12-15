@@ -18,7 +18,7 @@
         </div>
         <div class="brand-meta">
           <div class="brand-name">MiyaLink</div>
-          <div class="brand-ver mono" id="sidebarVersion">Windows · v0.5.0</div>
+          <div class="brand-ver mono" id="sidebarVersion">Windows · v0.5.1</div>
         </div>
       </div>
 
@@ -74,9 +74,19 @@
             <h1 class="page-title">连接总览</h1>
             <p class="page-sub">本地混合代理、智能分流与实时链路遥测</p>
           </div>
-          <div class="segmented" id="routingSegmented" role="group" aria-label="路由模式">
-            <button class="seg-btn active" data-mode="smart">智能分流</button>
-            <button class="seg-btn" data-mode="global">全局代理</button>
+          <div class="btn-row">
+            <button class="btn btn-update-red hidden" id="restartUpdateBtn" title="下载最新版本并自动重启">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+              <span id="restartUpdateLabel">Restart to Update</span>
+            </button>
+            <button class="btn btn-secondary" id="quickSpeedtestBtn">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+              <span>测速与分流</span>
+            </button>
+            <div class="segmented" id="routingSegmented" role="group" aria-label="路由模式">
+              <button class="seg-btn active" data-mode="smart">智能分流</button>
+              <button class="seg-btn" data-mode="global">全局代理</button>
+            </div>
           </div>
         </header>
 
@@ -125,8 +135,8 @@
             <div class="metric-val mono" id="metricTxBps">0 B/s</div>
             <div class="metric-sub mono" id="metricTxTotal">累计 0 B</div>
           </div>
-          <div class="card metric-card">
-            <div class="metric-label">链路延迟</div>
+          <div class="card metric-card clickable" id="metricLatencyCard" title="点击进入隧道测速与分流检测">
+            <div class="metric-label">链路延迟 · 点击测速</div>
             <div class="metric-val mono" id="metricLatency">-- ms</div>
             <div class="metric-sub">gstatic 204 实测</div>
           </div>
@@ -368,7 +378,7 @@
               </div>
               <div class="about-box">
                 <div>
-                  <div class="toggle-title">MiyaLink Desktop <span class="mono" id="aboutVersion">v0.5.0</span></div>
+                  <div class="toggle-title">MiyaLink Desktop <span class="mono" id="aboutVersion">v0.5.1</span></div>
                   <div class="muted" id="updateMsg">Rust + Tauri v2 · 离线 UI · 退出自动还原系统代理</div>
                 </div>
                 <button class="btn btn-secondary btn-sm" id="checkUpdateBtn">检查更新</button>

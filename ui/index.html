@@ -18,7 +18,7 @@
         </div>
         <div class="brand-meta">
           <div class="brand-name">MiyaLink</div>
-          <div class="brand-ver mono" id="sidebarVersion">Windows · v0.5.1</div>
+          <div class="brand-ver mono" id="sidebarVersion">Windows · v0.5.2</div>
         </div>
       </div>
 
@@ -90,15 +90,22 @@
           </div>
         </header>
 
-        <!-- Hero Connection Card -->
-        <div class="card hero-card">
+        <!-- Hero Connection Card (Classic Ring Animation) -->
+        <div class="card hero-card hero-classic">
           <div class="hero-left">
-            <button class="power-btn" id="powerBtn" title="连接 / 断开">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2v10"/>
-                <path d="M18.4 6.6a9 9 0 1 1-12.77.04"/>
-              </svg>
-            </button>
+            <div class="ringwrap" id="ringWrap" data-s="idle">
+              <div class="ring-glow"></div>
+              <div class="ring-track"></div>
+              <div class="ring-arc"></div>
+              <div class="ring-pulse"></div>
+              <button class="ring-core" id="powerBtn" title="连接 / 断开" aria-label="连接开关">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v9"/>
+                  <path d="M6.3 6.8a8 8 0 1 0 11.4 0"/>
+                </svg>
+                <span class="ring-ct mono" id="ringTxt">点击连接</span>
+              </button>
+            </div>
             <div class="hero-info">
               <div class="hero-state-row">
                 <span class="dot" id="heroDot"></span>
@@ -378,7 +385,7 @@
               </div>
               <div class="about-box">
                 <div>
-                  <div class="toggle-title">MiyaLink Desktop <span class="mono" id="aboutVersion">v0.5.1</span></div>
+                  <div class="toggle-title">MiyaLink Desktop <span class="mono" id="aboutVersion">v0.5.2</span></div>
                   <div class="muted" id="updateMsg">Rust + Tauri v2 · 离线 UI · 退出自动还原系统代理</div>
                 </div>
                 <button class="btn btn-secondary btn-sm" id="checkUpdateBtn">检查更新</button>

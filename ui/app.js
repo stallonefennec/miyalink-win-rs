@@ -34,7 +34,7 @@
       last_latency_ms: null,
       hysteria_ready: false,
       hysteria_path: null,
-      version: "0.5.1",
+      version: "0.5.2",
     },
     settings: {
       listen_port: 7749,
@@ -49,6 +49,7 @@
     logs: [],
     activeTab: "overview",
     pendingUpdate: null,
+    connectError: false,
   };
 
   const $ = (id) => document.getElementById(id);
@@ -130,8 +131,16 @@
     $("heroStateText").className = `hero-state${st.connected ? " connected" : ""}`;
 
     const pBtn = $("powerBtn");
-    pBtn.className = `power-btn${st.connected ? " connected" : st.connecting ? " connecting" : ""}`;
     pBtn.disabled = st.connecting;
+    const ringState = st.connected ? "connected" : st.connecting ? "connecting" : state.connectError ? "error" : "idle";
+    $("ringWrap").dataset.s = ringState;
+    $("ringTxt").textContent = st.connected
+      ? fmtUptime(st.uptime_secs)
+      : st.connecting
+        ? "连接中…"
+        : state.connectError
+          ? "重试连接"
+          : "点击连接";
 
     $("heroNodeName").textContent = st.active_node_name || "尚未选择节点";
     $("heroProtoTag").textContent = st.active_node_protocol || "--";
@@ -341,17 +350,23 @@
 
     // Power connect/disconnect
     $("powerBtn").addEventListener("click", async () => {
+      state.connectError = false;
       try {
         if (state.status.connected) {
           state.status = await invoke("disconnect_node");
           showToast("已断开代理并还原系统代理", "ok");
         } else {
+          state.status.connecting = true;
+          renderStatus();
           state.status = await invoke("connect_node", { nodeId: state.status.active_node_id || null });
           showToast(`已连接 ${state.status.active_node_name || ""}`, "ok");
         }
         renderStatus();
         renderNodes();
       } catch (e) {
+        state.status.connecting = false;
+        state.connectError = true;
+        renderStatus();
         showToast(String(e), "err");
       }
     });

@@ -178,6 +178,8 @@ fn parse_url_like(uri: &str, default_proto: NodeProtocol) -> Result<ProxyNode, S
     let mut obfs = String::new();
     let mut obfs_password = String::new();
     let mut alpn = String::new();
+    let mut ws_path = String::new();
+    let mut cert_sha256 = String::new();
     let mut proto = default_proto;
     let mut query_name = String::new();
 
@@ -190,6 +192,8 @@ fn parse_url_like(uri: &str, default_proto: NodeProtocol) -> Result<ProxyNode, S
             "obfs" => obfs = v.to_string(),
             "obfs-password" | "obfspassword" => obfs_password = v.to_string(),
             "alpn" => alpn = v.to_string(),
+            "ws_path" | "wspath" | "path" => ws_path = v.to_string(),
+            "cert_sha256" | "certsha256" | "pin" => cert_sha256 = v.to_string(),
             "proto" | "protocol" | "type" => match v.to_ascii_lowercase().as_str() {
                 "hy2" | "hysteria2" => proto = NodeProtocol::Hysteria2,
                 "socks5" | "socks" => proto = NodeProtocol::Socks5,
@@ -223,8 +227,8 @@ fn parse_url_like(uri: &str, default_proto: NodeProtocol) -> Result<ProxyNode, S
         obfs,
         obfs_password,
         alpn,
-        ws_path: String::new(),
-        cert_sha256: String::new(),
+        ws_path,
+        cert_sha256,
         source: "导入节点".to_string(),
         latency_ms: None,
         raw_uri: Some(uri.to_string()),

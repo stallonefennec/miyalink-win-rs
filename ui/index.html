@@ -8,401 +8,492 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Fixed 200px Left Sidebar -->
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M13 2L4.5 13.5h7L10.5 22 19.5 10.5h-7L13 2z"/>
-          </svg>
+    <!-- Fixed 204px Left Stone Sidebar (Claude Editorial Style) -->
+    <aside class="sidebar" aria-label="主导航">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M13 2L4.5 13.5h7L10.5 22 19.5 10.5h-7L13 2z"/>
+            </svg>
+          </div>
+          <div class="brand-meta">
+            <div class="brand-name headline">MiyaLink</div>
+            <div class="brand-ver mono" id="sidebarVersion">Windows · v0.6.0</div>
+          </div>
         </div>
-        <div class="brand-meta">
-          <div class="brand-name">MiyaLink</div>
-          <div class="brand-ver mono" id="sidebarVersion">Windows · v0.5.3</div>
-        </div>
+
+        <nav class="nav-list" role="tablist" aria-label="功能模块">
+          <button type="button" class="nav-item active" data-tab="overview" role="tab" aria-selected="true">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 7v5l3 2"/>
+            </svg>
+            <span>连接总览</span>
+          </button>
+
+          <button type="button" class="nav-item" data-tab="nodes" role="tab" aria-selected="false">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="6" rx="1.5"/>
+              <rect x="3" y="14" width="18" height="6" rx="1.5"/>
+              <circle cx="7" cy="7" r="0.8" fill="currentColor"/>
+              <circle cx="7" cy="17" r="0.8" fill="currentColor"/>
+            </svg>
+            <span>节点与云主机</span>
+            <span class="nav-badge mono" id="navNodeCount">0</span>
+          </button>
+
+          <button type="button" class="nav-item" data-tab="speedtest" role="tab" aria-selected="false">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 14l4-4"/>
+              <path d="M3.34 19a10 10 0 1 1 17.32 0"/>
+            </svg>
+            <span>测速与分流</span>
+          </button>
+
+          <button type="button" class="nav-item" data-tab="settings" role="tab" aria-selected="false">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+            <span>设置与日志</span>
+          </button>
+        </nav>
       </div>
 
-      <nav class="nav-list" role="tablist" aria-label="主导航">
-        <button class="nav-item active" data-tab="overview" role="tab" aria-selected="true">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          <span>连接总览</span>
-        </button>
-        <button class="nav-item" data-tab="nodes" role="tab" aria-selected="false">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><circle cx="7" cy="7" r="0.8" fill="currentColor"/><circle cx="7" cy="17" r="0.8" fill="currentColor"/></svg>
-          <span>节点与云主机</span>
-          <span class="nav-badge mono" id="navNodeCount">0</span>
-        </button>
-        <button class="nav-item" data-tab="speedtest" role="tab" aria-selected="false">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
-          <span>测速与分流</span>
-        </button>
-        <button class="nav-item" data-tab="billing" role="tab" aria-selected="false">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
-          <span>计费与赠金</span>
-        </button>
-        <button class="nav-item" data-tab="settings" role="tab" aria-selected="false">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          <span>设置与日志</span>
-        </button>
-      </nav>
-
+      <!-- Pinned Bottom Status Footer -->
       <div class="sidebar-footer">
         <div class="status-pill" id="sidebarStatusPill">
           <span class="dot" id="sidebarDot"></span>
-          <span id="sidebarStatusText">未连接</span>
+          <span class="status-pill-text" id="sidebarStatusText">未连接</span>
         </div>
-        <div class="sidebar-kv">
-          <span class="muted">本地代理</span>
-          <span class="mono" id="sidebarListenAddr">127.0.0.1:7749</span>
-        </div>
-        <div class="sidebar-kv">
-          <span class="muted">Hy2 核心</span>
-          <span class="mono" id="sidebarHy2State">检测中</span>
+        <div class="sidebar-kv-list">
+          <div class="sidebar-kv clickable" id="sidebarCopyAddr" title="点击复制本地代理地址">
+            <span class="muted">本地代理</span>
+            <span class="mono kv-val" id="sidebarListenAddr">127.0.0.1:7749</span>
+          </div>
+          <div class="sidebar-kv">
+            <span class="muted">协议核心</span>
+            <span class="mono kv-val" id="sidebarHy2State">检测中</span>
+          </div>
         </div>
       </div>
     </aside>
 
-    <!-- Main 880px+ Canvas -->
+    <!-- Main Parchment Canvas -->
     <main class="main-canvas">
-      <!-- Toast Banner -->
       <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-      <!-- PAGE 1: OVERVIEW -->
+      <!-- ==================== PAGE 1: OVERVIEW ==================== -->
       <section class="page active" id="page-overview">
         <header class="page-header">
-          <div>
-            <h1 class="page-title">连接总览</h1>
+          <div class="header-titles">
+            <h1 class="page-title headline">连接总览</h1>
             <p class="page-sub">本地混合代理、智能分流与实时链路遥测</p>
           </div>
-          <div class="btn-row">
-            <button class="btn btn-update-red hidden" id="restartUpdateBtn" title="下载最新版本并自动重启">
-              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
-              <span id="restartUpdateLabel">Restart to Update</span>
+          <div class="header-actions">
+            <button type="button" class="btn-update-pill hidden" id="restartUpdateBtn" title="下载最新版本并自动重启">
+              <span class="pill-dot"></span>
+              <span class="mono" id="restartUpdateLabel">Restart to Update</span>
             </button>
-            <button class="btn btn-secondary" id="quickSpeedtestBtn">
-              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
-              <span>测速与分流</span>
-            </button>
-            <div class="segmented" id="routingSegmented" role="group" aria-label="路由模式">
-              <button class="seg-btn active" data-mode="smart">智能分流</button>
-              <button class="seg-btn" data-mode="global">全局代理</button>
+            <button type="button" class="btn btn-paper" id="quickSpeedtestBtn">测速与分流</button>
+            <div class="segmented" id="routingSegmented" role="tablist" aria-label="代理模式">
+              <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-mode="smart">智能分流</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-mode="global">全局代理</button>
             </div>
           </div>
         </header>
 
-        <!-- Hero Connection Card (Classic Ring Animation) -->
-        <div class="card hero-card hero-classic">
-          <div class="hero-left">
+        <!-- Hero Connection & Telemetry Paper Card -->
+        <section class="card hero-card" aria-label="隧道连接与实时遥测">
+          <!-- Left Zone: 136px Tactile Circular Power Control -->
+          <div class="hero-power-zone">
             <div class="ringwrap" id="ringWrap" data-s="idle">
               <div class="ring-glow"></div>
               <div class="ring-track"></div>
               <div class="ring-arc"></div>
               <div class="ring-pulse"></div>
-              <button class="ring-core" id="powerBtn" title="连接 / 断开" aria-label="连接开关">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <button type="button" class="ring-core" id="powerBtn" aria-pressed="false" aria-label="切换加密隧道连接" title="连接 / 断开">
+                <svg class="power-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 3v9"/>
                   <path d="M6.3 6.8a8 8 0 1 0 11.4 0"/>
                 </svg>
-                <span class="ring-ct mono" id="ringTxt">点击连接</span>
+                <span class="ring-state" id="powerStateLabel">未连接</span>
+                <span class="ring-hint mono" id="ringTxt">点击连接</span>
               </button>
             </div>
-            <div class="hero-info">
-              <div class="hero-state-row">
-                <span class="dot" id="heroDot"></span>
-                <span class="hero-state" id="heroStateText">未连接</span>
-                <span class="tag mono" id="heroProtoTag">--</span>
+          </div>
+
+          <!-- Center Zone: Connection State & Active Node -->
+          <div class="hero-node-zone">
+            <div class="hero-badge-row">
+              <span class="state-badge" id="heroStateBadge">
+                <span class="badge-dot"></span>
+                <span class="mono" id="heroStateBadgeText">STANDBY</span>
+              </span>
+            </div>
+            <h2 class="hero-node-name headline" id="heroNodeName">尚未选择节点</h2>
+            <div class="hero-tags">
+              <span class="proto-chip mono" id="heroProtoTag">--</span>
+              <span class="sys-chip" id="sysproxyChip">系统代理：未启用</span>
+            </div>
+            <p class="hero-endpoint mono" id="heroNodeMeta">请先在「节点与云主机」导入或添加节点</p>
+          </div>
+
+          <!-- Right Zone: 2x2 Structured Telemetry Grid -->
+          <div class="hero-telemetry-zone">
+            <div class="tele-tile">
+              <span class="tele-label">下行速率 (RX)</span>
+              <span class="tele-val mono" id="metricRxBps">0 B/s</span>
+              <svg class="sparkline" viewBox="0 0 120 22" preserveAspectRatio="none" aria-hidden="true">
+                <polyline id="sparkRx" fill="none" stroke="#1D7A56" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" points="0,20 120,20"/>
+              </svg>
+            </div>
+            <div class="tele-tile">
+              <span class="tele-label">上行速率 (TX)</span>
+              <span class="tele-val mono" id="metricTxBps">0 B/s</span>
+              <svg class="sparkline" viewBox="0 0 120 22" preserveAspectRatio="none" aria-hidden="true">
+                <polyline id="sparkTx" fill="none" stroke="#C85A32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" points="0,20 120,20"/>
+              </svg>
+            </div>
+            <div class="tele-tile">
+              <span class="tele-label">累计流量</span>
+              <span class="tele-val-sm mono" id="metricTotalTraffic">0 B ↓ / 0 B ↑</span>
+            </div>
+            <div class="tele-tile clickable" id="metricLatencyCard" title="点击进入测速与分流">
+              <span class="tele-label">链路延迟 / 运行时长</span>
+              <span class="tele-val-sm mono sage-text" id="metricLatencyUptime">-- ms · 00:00:00</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Lower Split Section: 60% / 40% Asymmetric Grid -->
+        <section class="lower-split" aria-label="节点切换与系统状态">
+          <!-- Left (60%): Quick Node Switcher -->
+          <div class="card panel-card">
+            <div class="card-head">
+              <h2 class="card-title">快捷节点切换</h2>
+              <div class="btn-row">
+                <button type="button" class="btn btn-parchment btn-sm" id="quickImportBtn">+ 导入节点</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="quickGoNodesBtn">管理全部</button>
               </div>
-              <div class="hero-node-name" id="heroNodeName">尚未选择节点</div>
-              <div class="hero-node-meta mono" id="heroNodeMeta">请先导入或添加代理节点</div>
             </div>
+            <div id="quickNodeList" class="quick-node-list"></div>
           </div>
 
-          <div class="hero-right">
-            <div class="listen-chip" id="copyListenBtn" title="点击复制本地代理地址">
-              <span class="muted">HTTP / SOCKS5</span>
-              <span class="mono" id="heroListenAddr">127.0.0.1:7749</span>
-              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <!-- Right (40%): Routing & System Status -->
+          <div class="card panel-card">
+            <div class="card-head">
+              <h2 class="card-title">分流与系统状态</h2>
+              <span class="mono muted-sm" id="overviewModePill">SMART</span>
             </div>
-            <div class="hero-badges">
-              <span class="chip" id="sysproxyChip">系统代理：未启用</span>
-              <span class="chip mono" id="uptimeChip">00:00:00</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 4-Column Telemetry Strip -->
-        <div class="grid-4">
-          <div class="card metric-card">
-            <div class="metric-label">下载速率</div>
-            <div class="metric-val mono" id="metricRxBps">0 B/s</div>
-            <div class="metric-sub mono" id="metricRxTotal">累计 0 B</div>
-          </div>
-          <div class="card metric-card">
-            <div class="metric-label">上传速率</div>
-            <div class="metric-val mono" id="metricTxBps">0 B/s</div>
-            <div class="metric-sub mono" id="metricTxTotal">累计 0 B</div>
-          </div>
-          <div class="card metric-card clickable" id="metricLatencyCard" title="点击进入隧道测速与分流检测">
-            <div class="metric-label">链路延迟 · 点击测速</div>
-            <div class="metric-val mono" id="metricLatency">-- ms</div>
-            <div class="metric-sub">gstatic 204 实测</div>
-          </div>
-          <div class="card metric-card">
-            <div class="metric-label">分流策略</div>
-            <div class="metric-val" id="metricModeVal">智能分流</div>
-            <div class="metric-sub" id="metricModeSub">国内直连 · 海外代理</div>
-          </div>
-        </div>
-
-        <!-- Quick Node Switcher -->
-        <div class="card section-card">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">快速切换节点</h2>
-              <p class="card-sub">点击节点即可设为当前节点；已连接时自动无缝切换</p>
-            </div>
-            <div class="btn-row">
-              <button class="btn btn-secondary" id="quickImportBtn">
-                <svg class="ico-sm accent-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-                <span>导入节点</span>
-              </button>
-              <button class="btn btn-ghost" id="quickGoNodesBtn">管理全部</button>
+            <div class="status-kv-box">
+              <div class="status-kv-row">
+                <span class="muted">本地混合代理</span>
+                <button type="button" class="addr-copy-btn mono" id="copyListenBtn" title="点击复制代理地址">
+                  <span id="heroListenAddr">127.0.0.1:7749</span>
+                  <svg class="ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="9" y="9" width="13" height="13" rx="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="status-kv-row">
+                <span class="muted">路由分流策略</span>
+                <span class="kv-strong" id="metricModeVal">智能分流</span>
+              </div>
+              <div class="status-kv-row">
+                <span class="muted">规则说明</span>
+                <span class="muted-sm" id="metricModeSub">国内直连 · 海外代理</span>
+              </div>
+              <div class="status-kv-row">
+                <span class="muted">Hysteria2 核心</span>
+                <span class="mono kv-strong" id="overviewHy2State">检测中</span>
+              </div>
             </div>
           </div>
-          <div id="quickNodeList" class="quick-node-list"></div>
-        </div>
+        </section>
       </section>
 
-      <!-- PAGE 2: NODES -->
+      <!-- ==================== PAGE 2: NODES ==================== -->
       <section class="page" id="page-nodes">
         <header class="page-header">
-          <div>
-            <h1 class="page-title">节点与云主机</h1>
-            <p class="page-sub">支持 Hysteria2 (`hy2://`)、SOCKS5、HTTP、Base64 订阅及 JSON 批量导入</p>
+          <div class="header-titles">
+            <h1 class="page-title headline">节点与云主机</h1>
+            <p class="page-sub">自建节点集群、订阅导入与实时链路延迟矩阵</p>
           </div>
-          <div class="btn-row">
-            <button class="btn btn-secondary" id="probeAllBtn">测延迟</button>
-            <button class="btn btn-secondary" id="exportNodesBtn">导出 JSON</button>
-            <button class="btn btn-secondary" id="openManualModalBtn">手动添加</button>
-            <button class="btn btn-primary" id="openImportModalBtn">批量导入链接</button>
+          <div class="header-actions">
+            <button type="button" class="btn btn-paper" id="probeAllBtn">批量测延迟</button>
+            <button type="button" class="btn btn-paper" id="exportNodesBtn">导出 JSON</button>
+            <button type="button" class="btn btn-paper" id="openManualModalBtn">手动添加</button>
+            <button type="button" class="btn btn-ink" id="openImportModalBtn">+ 导入节点</button>
           </div>
         </header>
 
         <div id="hy2WarnBanner" class="banner-warn hidden">
           <div>
-            <strong>未检测到 Hysteria2 核心 (`hysteria.exe`)</strong>
-            <span class="muted">：连接 `hy2://` 节点前需先下载官方核心（自动存放在本地数据目录）。</span>
+            <strong>未检测到 Hysteria2 核心 (hysteria.exe)</strong>
+            <span class="muted">：连接 hy2:// 节点前需先下载官方核心（自动存放在本地数据目录）。</span>
           </div>
-          <button class="btn btn-secondary btn-sm" id="bannerDownloadHy2Btn">一键下载 Hy2 核心</button>
+          <button type="button" class="btn btn-paper btn-sm" id="bannerDownloadHy2Btn">一键下载核心</button>
         </div>
 
-        <div class="card table-card">
-          <table class="node-table">
-            <thead>
-              <tr>
-                <th>节点名称</th>
-                <th>协议</th>
-                <th>服务器地址</th>
-                <th>来源</th>
-                <th>延迟</th>
-                <th class="text-right">操作</th>
-              </tr>
-            </thead>
-            <tbody id="nodeTableBody"></tbody>
-          </table>
+        <!-- Summary Strip: 3 Compact Paper Cards -->
+        <section class="grid-3" aria-label="节点概览">
+          <div class="card summary-card">
+            <span class="muted">已配置节点</span>
+            <div class="summary-val-row">
+              <span class="summary-big mono" id="summaryNodeTotal">0</span>
+              <span class="mono sage-text summary-sub" id="summaryNodeReady">READY</span>
+            </div>
+          </div>
+          <div class="card summary-card">
+            <span class="muted">当前最优链路</span>
+            <div class="summary-val-row">
+              <span class="summary-title truncate" id="summaryBestNode">--</span>
+              <span class="mono sage-text summary-sub" id="summaryBestPing">-- ms</span>
+            </div>
+          </div>
+          <div class="card summary-card">
+            <span class="muted">协议分布</span>
+            <div class="summary-val-row">
+              <span class="summary-title truncate" id="summaryProtoBreakdown">暂无节点</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Filter & Search Bar -->
+        <section class="filter-bar" aria-label="筛选与搜索">
+          <div class="segmented" id="protoFilterBar" role="tablist" aria-label="协议筛选">
+            <button type="button" class="seg-btn active" data-proto="all">全部 (<span id="filterAllCount">0</span>)</button>
+            <button type="button" class="seg-btn mono" data-proto="miyawire">MiyaWire</button>
+            <button type="button" class="seg-btn mono" data-proto="hysteria2">Hysteria2</button>
+            <button type="button" class="seg-btn mono" data-proto="socks5">SOCKS5</button>
+            <button type="button" class="seg-btn mono" data-proto="http">HTTP</button>
+          </div>
+          <input id="nodeSearchInput" type="text" class="search-input" placeholder="筛选节点名称或 IP..." aria-label="筛选节点" />
+        </section>
+
+        <!-- Node Inventory Table -->
+        <section class="card table-card" aria-label="节点清单">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>节点名称</th>
+                  <th>协议</th>
+                  <th>Endpoint</th>
+                  <th>来源</th>
+                  <th>延迟</th>
+                  <th class="text-right">操作</th>
+                </tr>
+              </thead>
+              <tbody id="nodeTableBody"></tbody>
+            </table>
+          </div>
           <div id="nodeEmptyState" class="empty-state hidden">
             <div class="empty-title">暂无代理节点</div>
-            <p class="muted">粘贴 `hy2://`、`socks5://`、`http://` 链接或手动填写服务器即可开始使用。</p>
+            <p class="muted">粘贴 hy2://、socks5://、http://、miyalink:// 链接或手动填写服务器即可立即使用。</p>
             <div class="btn-row">
-              <button class="btn btn-primary" id="emptyImportBtn">批量导入链接</button>
-              <button class="btn btn-secondary" id="emptyManualBtn">手动添加节点</button>
+              <button type="button" class="btn btn-ink" id="emptyImportBtn">+ 批量导入链接</button>
+              <button type="button" class="btn btn-paper" id="emptyManualBtn">手动添加节点</button>
             </div>
           </div>
-        </div>
+        </section>
       </section>
 
-      <!-- PAGE 3: SPEEDTEST & SPLIT ROUTING -->
+      <!-- ==================== PAGE 3: SPEEDTEST & ROUTING ==================== -->
       <section class="page" id="page-speedtest">
         <header class="page-header">
-          <div>
-            <h1 class="page-title">测速与分流检测</h1>
-            <p class="page-sub">实测代理隧道吞吐量与国内直连 / 海外代理分流生效情况</p>
+          <div class="header-titles">
+            <h1 class="page-title headline">测速与分流</h1>
+            <p class="page-sub">隧道吞吐基准测试、延迟抖动与国内直连 / 海外代理分流验证</p>
           </div>
-          <div class="btn-row">
-            <button class="btn btn-secondary" id="runSplitTestBtn">检测分流</button>
-            <button class="btn btn-primary" id="runSpeedtestBtn">开始隧道测速</button>
+          <div class="header-actions">
+            <button type="button" class="btn btn-paper" id="runSplitTestBtn">检测分流</button>
+            <button type="button" class="btn btn-ink" id="runSpeedtestBtn">开始全链路测速</button>
           </div>
         </header>
 
-        <div class="card speed-hero">
-          <div class="speed-main">
-            <div class="speed-stage" id="speedStage">等待测试</div>
-            <div class="speed-number-row">
-              <span class="speed-number mono" id="speedBigNum">0.0</span>
-              <span class="speed-unit mono">Mbps</span>
+        <!-- Upper Split: Benchmark (7 cols) & Split Verification (5 cols) -->
+        <section class="lower-split" aria-label="吞吐基准与分流验证">
+          <div class="card panel-card">
+            <div class="card-head">
+              <h2 class="card-title">隧道吞吐基准 (Benchmark)</h2>
+              <span class="mono muted-sm" id="speedStage">等待测试</span>
             </div>
-            <div class="speed-note muted" id="speedNote">点击「开始隧道测速」通过当前代理测量 Cloudflare 边缘带宽</div>
-          </div>
-          <div class="speed-metrics">
-            <div class="speed-kv">
-              <span class="muted">Ping 延迟</span>
-              <span class="mono" id="stPing">-- ms</span>
-            </div>
-            <div class="speed-kv">
-              <span class="muted">抖动 Jitter</span>
-              <span class="mono" id="stJitter">-- ms</span>
-            </div>
-            <div class="speed-kv">
-              <span class="muted">下载吞吐</span>
-              <span class="mono" id="stDown">-- Mbps</span>
-            </div>
-            <div class="speed-kv">
-              <span class="muted">上传吞吐</span>
-              <span class="mono" id="stUp">-- Mbps</span>
-            </div>
-          </div>
-        </div>
 
-        <div class="grid-2">
-          <div class="card split-card">
-            <div class="split-head">
-              <span class="split-title">国内直连探测</span>
-              <span class="chip mono" id="splitDomStatus">未测试</span>
+            <div class="speed-readout-box">
+              <div class="speed-num-wrap">
+                <span class="speed-big mono" id="speedBigNum">0.0</span>
+                <span class="speed-unit mono">Mbps</span>
+              </div>
+              <div class="speed-kpi-grid">
+                <div class="speed-kpi">
+                  <span class="muted">Ping 延迟</span>
+                  <span class="mono kv-strong" id="stPing">-- ms</span>
+                </div>
+                <div class="speed-kpi">
+                  <span class="muted">抖动 Jitter</span>
+                  <span class="mono kv-strong" id="stJitter">-- ms</span>
+                </div>
+                <div class="speed-kpi">
+                  <span class="muted">下载吞吐</span>
+                  <span class="mono sage-text kv-strong" id="stDown">-- Mbps</span>
+                </div>
+                <div class="speed-kpi">
+                  <span class="muted">上传吞吐</span>
+                  <span class="mono terracotta-text kv-strong" id="stUp">-- Mbps</span>
+                </div>
+              </div>
             </div>
-            <div class="split-target mono">www.baidu.com</div>
-            <div class="split-meta">
-              <span class="mono" id="splitDomLatency">-- ms</span>
-              <span class="muted" id="splitDomDetail">点击「检测分流」验证国内网站直连</span>
-            </div>
+
+            <div class="bench-bars" id="nodeBenchBars"></div>
+            <p class="muted-sm" id="speedNote">点击右上角「开始全链路测速」通过当前代理测量边缘带宽与延迟抖动</p>
           </div>
 
-          <div class="card split-card">
-            <div class="split-head">
-              <span class="split-title">海外代理探测</span>
-              <span class="chip mono" id="splitGlbStatus">未测试</span>
+          <div class="card panel-card">
+            <div class="card-head">
+              <h2 class="card-title">双通道分流验证</h2>
+              <span class="mono sage-text muted-sm" id="splitModeBadge">SMART SPLIT</span>
             </div>
-            <div class="split-target mono">www.google.com</div>
-            <div class="split-meta">
-              <span class="mono" id="splitGlbLatency">-- ms</span>
-              <span class="muted" id="splitGlbDetail">点击「检测分流」验证海外站点走代理</span>
+
+            <div class="split-list">
+              <div class="split-row">
+                <div class="split-row-head">
+                  <span class="split-name"><span class="dot-sm sage-bg"></span>国内直连探测</span>
+                  <span class="pill-chip mono" id="splitDomStatus">未测试</span>
+                </div>
+                <div class="split-row-meta">
+                  <span class="mono muted-sm">www.baidu.com</span>
+                  <span class="mono kv-strong" id="splitDomLatency">-- ms</span>
+                </div>
+                <div class="muted-sm" id="splitDomDetail">点击「检测分流」验证国内站点直连生效</div>
+              </div>
+
+              <div class="split-row">
+                <div class="split-row-head">
+                  <span class="split-name"><span class="dot-sm terracotta-bg"></span>海外代理探测</span>
+                  <span class="pill-chip mono" id="splitGlbStatus">未测试</span>
+                </div>
+                <div class="split-row-meta">
+                  <span class="mono muted-sm">www.google.com</span>
+                  <span class="mono kv-strong" id="splitGlbLatency">-- ms</span>
+                </div>
+                <div class="muted-sm" id="splitGlbDetail">点击「检测分流」验证海外站点走加密隧道</div>
+              </div>
             </div>
           </div>
-        </div>
+        </section>
+
+        <!-- Lower Section: Built-in Routing Rules Overview -->
+        <section class="card table-card" aria-label="内置分流规则与出口策略">
+          <div class="table-card-head">
+            <h2 class="card-title">分流规则与出口策略</h2>
+            <span class="muted-sm">Rust 原生内置规则引擎 · 零外部规则依赖</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>匹配条件 (Rule / Target)</th>
+                  <th>出口策略</th>
+                  <th>生效模式</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">localhost, 127.0.0.0/8, 10.0.0.0/8, 192.168.0.0/16</td>
+                  <td><span class="pill-chip sage mono">DIRECT</span></td>
+                  <td class="muted">始终直连</td>
+                </tr>
+                <tr>
+                  <td class="mono">*.cn, baidu.com, qq.com, wechat.com, aliyun.com, bilibili.com ...</td>
+                  <td><span class="pill-chip sage mono">DIRECT</span></td>
+                  <td class="muted">智能分流模式</td>
+                </tr>
+                <tr>
+                  <td class="mono">google.com, github.com, openai.com, anthropic.com, 其他海外流量</td>
+                  <td><span class="pill-chip mono" id="ruleProxyTarget">PROXY · 当前节点</span></td>
+                  <td class="muted">智能分流 / 全局代理</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
       </section>
 
-      <!-- PAGE 4: BILLING & CREDITS -->
-      <section class="page" id="page-billing">
-        <header class="page-header">
-          <div>
-            <h1 class="page-title">计费与赠金</h1>
-            <p class="page-sub">本机伴侣服务（TongBu-AGY-Bridge）联动状态与云主机赠金接口</p>
-          </div>
-          <button class="btn btn-secondary" id="refreshBridgeBtn">检测伴侣服务</button>
-        </header>
-
-        <div class="card section-card">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">本机伴侣联动状态</h2>
-              <p class="card-sub mono" id="bridgeEndpointText">http://127.0.0.1:18920</p>
-            </div>
-            <span class="chip" id="bridgeStateChip">未检测</span>
-          </div>
-          <p class="muted" id="bridgeDetailText">点击右上角「检测伴侣服务」查看是否已连接本机伴侣；自建/导入节点完全独立运行，不依赖此服务。</p>
-        </div>
-
-        <div class="grid-3">
-          <div class="card metric-card">
-            <div class="metric-label">GCP 赠金余额</div>
-            <div class="metric-val mono">--</div>
-            <div class="metric-sub">需连接伴侣 API 后同步</div>
-          </div>
-          <div class="card metric-card">
-            <div class="metric-label">托管云主机</div>
-            <div class="metric-val mono" id="billingNodeCount">0</div>
-            <div class="metric-sub">当前本地已导入节点数</div>
-          </div>
-          <div class="card metric-card">
-            <div class="metric-label">本次会话流量</div>
-            <div class="metric-val mono" id="billingSessionTraffic">0 B</div>
-            <div class="metric-sub">上行 + 下行实时统计</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- PAGE 5: SETTINGS & LOGS -->
+      <!-- ==================== PAGE 4: SETTINGS & LOGS ==================== -->
       <section class="page" id="page-settings">
         <header class="page-header">
-          <div>
-            <h1 class="page-title">设置与日志</h1>
-            <p class="page-sub">代理端口、Windows 系统代理接管、Hysteria2 核心与实时诊断日志</p>
+          <div class="header-titles">
+            <h1 class="page-title headline">设置与日志</h1>
+            <p class="page-sub">本地代理端口、Windows 系统代理接管、协议核心与实时诊断日志</p>
           </div>
-          <button class="btn btn-primary" id="saveSettingsBtn">保存设置</button>
+          <div class="header-actions">
+            <button type="button" class="btn btn-ink" id="saveSettingsBtn">保存设置</button>
+          </div>
         </header>
 
         <div class="grid-2">
-          <div class="card section-card">
-            <h2 class="card-title">本地代理设置</h2>
-            <div class="form-grid">
+          <div class="card panel-card">
+            <h2 class="card-title">本地代理与系统接管</h2>
+            <div class="form-stack">
               <label class="field">
                 <span>混合代理端口 (HTTP + SOCKS5)</span>
                 <input type="number" id="setListenPort" min="1024" max="65535" value="7749" class="mono" />
               </label>
-              <label class="field">
-                <span>伴侣服务地址 (Bridge Endpoint)</span>
-                <input type="text" id="setBridgeEndpoint" placeholder="http://127.0.0.1:18920" class="mono" />
-              </label>
               <label class="toggle-row">
                 <div>
                   <div class="toggle-title">连接时自动接管 Windows 系统代理</div>
-                  <div class="muted">断开或退出程序时自动还原原有系统代理</div>
+                  <div class="muted-sm">断开或退出程序时自动还原原有系统代理</div>
                 </div>
                 <input type="checkbox" id="setAutoSysproxy" />
               </label>
               <label class="toggle-row">
                 <div>
                   <div class="toggle-title">允许局域网设备共享代理 (0.0.0.0)</div>
-                  <div class="muted">修改后需重新连接节点生效</div>
+                  <div class="muted-sm">修改后需重新连接节点生效</div>
                 </div>
                 <input type="checkbox" id="setAllowLan" />
               </label>
             </div>
           </div>
 
-          <div class="card section-card">
-            <h2 class="card-title">Hysteria2 核心与版本</h2>
-            <div class="form-grid">
+          <div class="card panel-card">
+            <h2 class="card-title">协议核心与版本更新</h2>
+            <div class="form-stack">
               <label class="field">
-                <span>自定义 `hysteria.exe` 路径（留空自动查找）</span>
-                <input type="text" id="setHy2Path" placeholder="留空自动探测程序同级目录或本地数据目录" class="mono" />
+                <span>自定义 hysteria.exe 路径（留空自动探测）</span>
+                <input type="text" id="setHy2Path" placeholder="留空自动查找程序目录或本地数据目录" class="mono" />
               </label>
-              <div class="hy2-status-box">
-                <div>
-                  <div class="toggle-title">核心状态：<span id="settingsHy2Status">检测中</span></div>
-                  <div class="muted mono small-path" id="settingsHy2Path">--</div>
+              <div class="info-box">
+                <div class="min-w-0">
+                  <div class="toggle-title">Hysteria2 核心：<span class="mono" id="settingsHy2Status">检测中</span></div>
+                  <div class="muted-sm mono truncate" id="settingsHy2Path">--</div>
                 </div>
-                <button class="btn btn-secondary btn-sm" id="downloadHy2Btn">一键下载官方核心</button>
+                <button type="button" class="btn btn-paper btn-sm" id="downloadHy2Btn">下载官方核心</button>
               </div>
-              <div class="about-box">
-                <div>
-                  <div class="toggle-title">MiyaLink Desktop <span class="mono" id="aboutVersion">v0.5.3</span></div>
-                  <div class="muted" id="updateMsg">Rust + Tauri v2 · 离线 UI · 退出自动还原系统代理</div>
+              <div class="info-box">
+                <div class="min-w-0">
+                  <div class="toggle-title">MiyaLink Desktop <span class="mono" id="aboutVersion">v0.6.0</span></div>
+                  <div class="muted-sm" id="updateMsg">Rust + Tauri v2 · Claude Editorial 离线 UI</div>
                 </div>
-                <button class="btn btn-secondary btn-sm" id="checkUpdateBtn">检查更新</button>
+                <button type="button" class="btn btn-paper btn-sm" id="checkUpdateBtn">检查更新</button>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="card section-card log-card">
+        <div class="card panel-card">
           <div class="card-head">
             <div>
               <h2 class="card-title">实时诊断日志</h2>
-              <p class="card-sub">保留最近 300 条连接、分流与 Hysteria2 核心输出</p>
+              <p class="muted-sm">保留最近 300 条连接、分流、MiyaWire 与 Hysteria2 核心输出</p>
             </div>
             <div class="btn-row">
-              <button class="btn btn-secondary btn-sm" id="copyLogsBtn">复制日志</button>
-              <button class="btn btn-ghost btn-sm" id="clearLogsBtn">清空</button>
+              <button type="button" class="btn btn-paper btn-sm" id="copyLogsBtn">复制日志</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="clearLogsBtn">清空</button>
             </div>
           </div>
           <div id="logContainer" class="log-box mono"></div>
@@ -416,16 +507,16 @@
     <div class="modal">
       <div class="modal-head">
         <h3>批量导入节点链接</h3>
-        <button class="icon-close" data-close="importModal" aria-label="关闭">&times;</button>
+        <button type="button" class="icon-close" data-close="importModal" aria-label="关闭">&times;</button>
       </div>
       <div class="modal-body">
-        <p class="muted">支持多行粘贴 `hy2://`、`hysteria2://`、`socks5://`、`http://`、`miyalink://`、Base64 订阅内容或 JSON 节点数组。</p>
+        <p class="muted">支持多行粘贴 hy2://、hysteria2://、socks5://、http://、miyalink://、Base64 订阅或 JSON 节点数组。</p>
         <textarea id="importTextarea" rows="7" class="mono" placeholder="hy2://password@example.com:443/?sni=example.com&amp;insecure=1#新加坡节点&#10;socks5://user:pass@1.2.3.4:1080#东京SOCKS5"></textarea>
         <div id="importFeedback" class="import-feedback hidden"></div>
       </div>
       <div class="modal-foot">
-        <button class="btn btn-ghost" data-close="importModal">取消</button>
-        <button class="btn btn-primary" id="confirmImportBtn">解析并导入</button>
+        <button type="button" class="btn btn-ghost" data-close="importModal">取消</button>
+        <button type="button" class="btn btn-ink" id="confirmImportBtn">解析并导入</button>
       </div>
     </div>
   </div>
@@ -435,22 +526,22 @@
     <div class="modal">
       <div class="modal-head">
         <h3 id="manualModalTitle">手动添加节点</h3>
-        <button class="icon-close" data-close="manualModal" aria-label="关闭">&times;</button>
+        <button type="button" class="icon-close" data-close="manualModal" aria-label="关闭">&times;</button>
       </div>
       <div class="modal-body">
         <input type="hidden" id="nodeEditId" />
         <div class="form-row-2">
           <label class="field">
             <span>节点名称</span>
-            <input type="text" id="nodeName" placeholder="例如：新加坡 Hy2" />
+            <input type="text" id="nodeName" placeholder="例如：东京 MiyaWire" />
           </label>
           <label class="field">
             <span>协议类型</span>
             <select id="nodeProtocol">
+              <option value="miyawire">MiyaWire</option>
               <option value="hysteria2">Hysteria2</option>
               <option value="socks5">SOCKS5</option>
               <option value="http">HTTP</option>
-              <option value="miyawire">MiyaWire (预留)</option>
             </select>
           </label>
         </div>
@@ -465,24 +556,41 @@
           </label>
         </div>
         <label class="field">
-          <span>认证密码 / user:pass</span>
-          <input type="password" id="nodeAuth" placeholder="Hysteria2 密码，或 SOCKS5/HTTP 的 user:pass" class="mono" />
+          <span id="nodeAuthLabel">认证密钥 (PSK / 密码 / user:pass)</span>
+          <input type="password" id="nodeAuth" placeholder="MiyaWire PSK、Hysteria2 密码，或 SOCKS5/HTTP 的 user:pass" class="mono" />
         </label>
-        <div id="hy2ExtraFields">
+
+        <div id="tlsSniWrap">
+          <label class="field">
+            <span>TLS SNI（可选，留空默认使用服务器地址）</span>
+            <input type="text" id="nodeSni" placeholder="例如：edge.example.com" class="mono" />
+          </label>
+        </div>
+
+        <div id="miyawireExtraFields" class="form-stack">
           <div class="form-row-2">
             <label class="field">
-              <span>TLS SNI（可选）</span>
-              <input type="text" id="nodeSni" placeholder="留空默认使用服务器地址" class="mono" />
+              <span>WebSocket 路径 (ws_path)</span>
+              <input type="text" id="nodeWsPath" placeholder="/_mw_v1/sync" class="mono" />
             </label>
+            <label class="field">
+              <span>证书指纹 cert_sha256（可选）</span>
+              <input type="text" id="nodeCertSha256" placeholder="直连自签证书 SHA-256 十六进制" class="mono" />
+            </label>
+          </div>
+        </div>
+
+        <div id="hy2ExtraFields" class="form-stack hidden">
+          <div class="form-row-2">
             <label class="field">
               <span>混淆类型 obfs（可选）</span>
               <input type="text" id="nodeObfs" placeholder="例如：salamander" class="mono" />
             </label>
+            <label class="field">
+              <span>混淆密码 obfs-password（可选）</span>
+              <input type="text" id="nodeObfsPass" placeholder="仅启用 salamander 时填写" class="mono" />
+            </label>
           </div>
-          <label class="field">
-            <span>混淆密码 obfs-password（可选）</span>
-            <input type="text" id="nodeObfsPass" placeholder="仅启用 salamander 时填写" class="mono" />
-          </label>
           <label class="toggle-row compact">
             <span>跳过 TLS 证书校验 (insecure)</span>
             <input type="checkbox" id="nodeInsecure" />
@@ -490,8 +598,8 @@
         </div>
       </div>
       <div class="modal-foot">
-        <button class="btn btn-ghost" data-close="manualModal">取消</button>
-        <button class="btn btn-primary" id="confirmManualBtn">保存节点</button>
+        <button type="button" class="btn btn-ghost" data-close="manualModal">取消</button>
+        <button type="button" class="btn btn-ink" id="confirmManualBtn">保存节点</button>
       </div>
     </div>
   </div>

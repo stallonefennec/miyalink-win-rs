@@ -290,38 +290,37 @@ impl AsyncRead for MiyaWireStream {
 
 impl AsyncWrite for MiyaWireStream {
     fn poll_write(
-        mut self: Pin<&mut Self>,
+        self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &[u8],
     ) -> Poll<io::Result<usize>> {
-        if !self.pending_write.is_empty() {
-            while self.pending_pos < self.pending_write.len() {
-                let slice = &self.pending_write[self.pending_pos..];
-                let this = self.get_mut();
-                match Pin::new(&mut this.tls).poll_write(cx, slice) {
-                    Poll::Pending => return Poll::Pending,
-                    Poll::Ready(Err(e)) => return Poll::Ready(Err(e)),
-                    Poll::Ready(Ok(0)) => {
-                        return Poll::Ready(Err(io::Error::new(
-                            io::ErrorKind::WriteZero,
-                            "miyawire tls write zero",
-                        )))
-                    }
-                    Poll::Ready(Ok(n)) => {
-                        this.pending_pos += n;
-                    }
+        let this = self.get_mut();
+        while this.pending_pos < this.pending_write.len() {
+            let slice = &this.pending_write[this.pending_pos..];
+            match Pin::new(&mut this.tls).poll_write(cx, slice) {
+                Poll::Pending => return Poll::Pending,
+                Poll::Ready(Err(e)) => return Poll::Ready(Err(e)),
+                Poll::Ready(Ok(0)) => {
+                    return Poll::Ready(Err(io::Error::new(
+                        io::ErrorKind::WriteZero,
+                        "miyawire tls write zero",
+                    )))
+                }
+                Poll::Ready(Ok(n)) => {
+                    this.pending_pos += n;
                 }
             }
-            self.pending_write.clear();
-            self.pending_pos = 0;
+        }
+        if !this.pending_write.is_empty() {
+            this.pending_write.clear();
+            this.pending_pos = 0;
         }
 
         if buf.is_empty() {
             return Poll::Ready(Ok(0));
         }
 
-        let enc = self.c2s.process(buf);
-        let this = self.get_mut();
+        let enc = this.c2s.process(buf);
         match Pin::new(&mut this.tls).poll_write(cx, &enc) {
             Poll::Pending => {
                 this.pending_write = enc;
@@ -343,9 +342,9 @@ impl AsyncWrite for MiyaWireStream {
         }
     }
 
-    fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
-        while self.pending_pos < self.pending_write.len() {
-            let this = self.get_mut();
+    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
+        let this = self.get_mut();
+        while this.pending_pos < this.pending_write.len() {
             let slice = &this.pending_write[this.pending_pos..];
             match Pin::new(&mut this.tls).poll_write(cx, slice) {
                 Poll::Pending => return Poll::Pending,
@@ -359,16 +358,16 @@ impl AsyncWrite for MiyaWireStream {
                 Poll::Ready(Ok(n)) => this.pending_pos += n,
             }
         }
-        self.pending_write.clear();
-        self.pending_pos = 0;
-        Pin::new(&mut self.tls).poll_flush(cx)
+        this.pending_write.clear();
+        this.pending_pos = 0;
+        Pin::new(&mut this.tls).poll_flush(cx)
     }
 
     fn poll_shutdown(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
         if let Poll::Pending = self.as_mut().poll_flush(cx)? {
             return Poll::Pending;
         }
-        Pin::new(&mut self.tls).poll_shutdown(cx)
+        Pin::new(&mut self.get_mut().tls).poll_shutdown(cx)
     }
 }
 

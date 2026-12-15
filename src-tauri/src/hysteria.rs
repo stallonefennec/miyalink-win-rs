@@ -112,6 +112,13 @@ impl HysteriaRunner {
                 yaml.push_str(&format!("    password: {}\n", q(&node.obfs_password)));
             }
         }
+        yaml.push_str("bandwidth:\n");
+        yaml.push_str("  up: 50 mbps\n");
+        yaml.push_str("  down: 200 mbps\n");
+        yaml.push_str("fastOpen: true\n");
+        yaml.push_str("quic:\n");
+        yaml.push_str("  maxIdleTimeout: 30s\n");
+        yaml.push_str("  keepAlivePeriod: 10s\n");
         yaml.push_str("socks5:\n");
         yaml.push_str(&format!("  listen: \"127.0.0.1:{}\"\n", local_socks_port));
         yaml
@@ -327,6 +334,8 @@ mod tests {
             obfs: "salamander".into(),
             obfs_password: "secret".into(),
             alpn: String::new(),
+            ws_path: String::new(),
+            cert_sha256: String::new(),
             source: "test".into(),
             latency_ms: None,
             raw_uri: None,

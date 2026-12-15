@@ -34,7 +34,7 @@
       last_latency_ms: null,
       hysteria_ready: false,
       hysteria_path: null,
-      version: "0.5.2",
+      version: "0.5.3",
     },
     settings: {
       listen_port: 7749,

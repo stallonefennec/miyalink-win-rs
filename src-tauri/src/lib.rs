@@ -1,4 +1,5 @@
 mod hysteria;
+mod miyawire;
 mod models;
 mod parser;
 mod proxy;
@@ -20,6 +21,7 @@ use tokio::sync::Mutex;
 use uuid::Uuid;
 
 use crate::hysteria::{download_official_hysteria, HysteriaRunner};
+use crate::miyawire::MiyaWireConfig;
 use crate::models::{
     AppSettings, AppSnapshot, BridgeStatus, ImportResult, LogEntry, NodeInput, NodeProtocol,
     ProxyNode, RoutingMode, RuntimeStatus, SpeedtestResult, SplitTestResult, UpdateCheckResult,
@@ -305,6 +307,8 @@ async fn upsert_node(
                 target.obfs = input.obfs.trim().to_string();
                 target.obfs_password = input.obfs_password;
                 target.alpn = input.alpn.trim().to_string();
+                target.ws_path = input.ws_path.trim().to_string();
+                target.cert_sha256 = input.cert_sha256.trim().to_string();
                 if let Some(src) = input.source {
                     target.source = src;
                 }
@@ -323,6 +327,8 @@ async fn upsert_node(
                 obfs: input.obfs.trim().to_string(),
                 obfs_password: input.obfs_password,
                 alpn: input.alpn.trim().to_string(),
+                ws_path: input.ws_path.trim().to_string(),
+                cert_sha256: input.cert_sha256.trim().to_string(),
                 source: input.source.unwrap_or_else(|| "自建节点".into()),
                 latency_ms: None,
                 raw_uri: None,
@@ -512,14 +518,30 @@ async fn connect_node(
             },
         },
         NodeProtocol::MiyaWire => {
-            {
-                let mut g = state.inner.lock().await;
-                g.connecting = false;
+            let cfg = MiyaWireConfig {
+                dial_host: node.host.clone(),
+                port: node.port,
+                tls_sni: node.sni.clone(),
+                ws_path: node.ws_path.clone(),
+                psk: node.auth.clone(),
+                cert_sha256: node.cert_sha256.clone(),
             }
-            let msg = "MiyaWire 私有协议适配器尚未绑定核心实现；当前可直接导入 Hysteria2 (hy2://)、SOCKS5 或 HTTP 节点立即联网".to_string();
-            state.push_log(Some(&app), "WARN", msg.clone()).await;
-            let _ = app.emit("miyalink:status", state.build_status().await);
-            return Err(msg);
+            .normalized()
+            .map_err(|e| {
+                let st = state.inner().clone();
+                let handle = app.clone();
+                let err_msg = e.clone();
+                tauri::async_runtime::spawn(async move {
+                    {
+                        let mut g = st.inner.lock().await;
+                        g.connecting = false;
+                    }
+                    st.push_log(Some(&handle), "WARN", err_msg).await;
+                    let _ = handle.emit("miyalink:status", st.build_status().await);
+                });
+                e
+            })?;
+            UpstreamTarget::MiyaWire(cfg)
         }
     };
 

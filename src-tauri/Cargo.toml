@@ -1,6 +1,6 @@
 [package]
 name = "miyalink"
-version = "0.5.2"
+version = "0.5.3"
 description = "MiyaLink Windows — Precision Rust + Tauri v2 Desktop Proxy Utility"
 authors = ["MiyaLink"]
 edition = "2021"
@@ -24,6 +24,13 @@ uuid = { version = "1", features = ["v4"] }
 chrono = { version = "0.4", features = ["clock"] }
 directories = "5"
 futures-util = "0.3"
+tokio-rustls = "0.26"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+webpki-roots = "0.26"
+sha2 = "0.10"
+hmac = "0.12"
+hex = "0.4"
+rand = "0.8"
 
 [target.'cfg(windows)'.dependencies]
 winreg = "0.52"

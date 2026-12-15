@@ -52,6 +52,10 @@ pub struct ProxyNode {
     pub obfs_password: String,
     #[serde(default)]
     pub alpn: String,
+    #[serde(default)]
+    pub ws_path: String,
+    #[serde(default)]
+    pub cert_sha256: String,
     #[serde(default = "default_source")]
     pub source: String,
     #[serde(default)]
@@ -84,6 +88,10 @@ pub struct NodeInput {
     pub obfs_password: String,
     #[serde(default)]
     pub alpn: String,
+    #[serde(default)]
+    pub ws_path: String,
+    #[serde(default)]
+    pub cert_sha256: String,
     #[serde(default)]
     pub source: Option<String>,
 }

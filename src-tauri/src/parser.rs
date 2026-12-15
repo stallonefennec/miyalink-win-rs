@@ -223,6 +223,8 @@ fn parse_url_like(uri: &str, default_proto: NodeProtocol) -> Result<ProxyNode, S
         obfs,
         obfs_password,
         alpn,
+        ws_path: String::new(),
+        cert_sha256: String::new(),
         source: "导入节点".to_string(),
         latency_ms: None,
         raw_uri: Some(uri.to_string()),

@@ -7,3 +7,4 @@ release-assets/
 .DS_Store
 Thumbs.db
 releases/
+.miyawire_go_ref/

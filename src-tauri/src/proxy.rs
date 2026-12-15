@@ -5,13 +5,18 @@ use std::time::Duration;
 
 use base64::engine::general_purpose::STANDARD;
 use base64::Engine;
-use tokio::io::{AsyncReadExt, AsyncWriteExt};
+use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
 use tokio::net::{TcpListener, TcpStream};
 use tokio::sync::{watch, RwLock};
 use tokio::time::timeout;
 
+use crate::miyawire::{dial_miyawire_tunnel, MiyaWireConfig};
 use crate::models::RoutingMode;
 use crate::routing::should_direct;
+
+trait AsyncStream: AsyncRead + AsyncWrite + Unpin + Send {}
+impl<T: AsyncRead + AsyncWrite + Unpin + Send> AsyncStream for T {}
+type BoxStream = Box<dyn AsyncStream>;
 
 #[derive(Debug, Clone)]
 pub enum UpstreamTarget {
@@ -25,6 +30,7 @@ pub enum UpstreamTarget {
         port: u16,
         auth: Option<String>,
     },
+    MiyaWire(MiyaWireConfig),
 }
 
 #[derive(Default)]
@@ -335,13 +341,13 @@ async fn dial_target(
     port: u16,
     mode: RoutingMode,
     upstream: &UpstreamTarget,
-) -> std::io::Result<TcpStream> {
+) -> std::io::Result<BoxStream> {
     if should_direct(host, mode) {
         let s = timeout(Duration::from_secs(10), TcpStream::connect((host, port)))
             .await
             .map_err(|_| std::io::Error::new(std::io::ErrorKind::TimedOut, "direct connect timeout"))??;
         let _ = s.set_nodelay(true);
-        return Ok(s);
+        return Ok(Box::new(s));
     }
 
     match upstream {
@@ -349,12 +355,19 @@ async fn dial_target(
             host: up_host,
             port: up_port,
             auth,
-        } => dial_via_socks5(up_host, *up_port, auth.as_ref(), host, port).await,
+        } => Ok(Box::new(
+            dial_via_socks5(up_host, *up_port, auth.as_ref(), host, port).await?,
+        )),
         UpstreamTarget::Http {
             host: up_host,
             port: up_port,
             auth,
-        } => dial_via_http(up_host, *up_port, auth.as_deref(), host, port).await,
+        } => Ok(Box::new(
+            dial_via_http(up_host, *up_port, auth.as_deref(), host, port).await?,
+        )),
+        UpstreamTarget::MiyaWire(cfg) => Ok(Box::new(
+            dial_miyawire_tunnel(cfg, host, port).await?,
+        )),
     }
 }
 
@@ -510,7 +523,7 @@ async fn dial_via_http(
 
 async fn copy_bidirectional_counted(
     client: TcpStream,
-    remote: TcpStream,
+    remote: BoxStream,
     counters: Arc<TrafficCounters>,
 ) -> std::io::Result<()> {
     let (mut cr, mut cw) = tokio::io::split(client);

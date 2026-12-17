@@ -318,7 +318,7 @@
     if (!nodes.length) {
       benchBox.innerHTML = `<div class="muted-sm">导入节点并测延迟后，将在此对比各节点链路表现。</div>`;
     } else {
-      benchBox.innerHTML = nodes.slice(0, 5).map((n) => {
+      benchBox.innerHTML = nodes.map((n) => {
         const ms = n.latency_ms;
         const pct = ms == null ? 12 : Math.max(15, Math.min(96, Math.round(100 - ms / 3.2)));
         const fillCls = ms == null ? "" : ms <= 90 ? "sage" : ms <= 180 ? "" : "ochre";
@@ -775,8 +775,15 @@
       const btn = $("runSpeedtestBtn");
       btn.disabled = true;
       btn.textContent = "测速中...";
-      $("speedStage").textContent = "正在测量 Ping 与抖动...";
+      $("speedStage").textContent = "正在探测全部节点延迟...";
       try {
+        try {
+          state.nodes = await invoke("probe_all_nodes");
+          renderNodes();
+        } catch (probeErr) {
+          showToast(`节点延迟探测失败: ${probeErr}`, "err");
+        }
+        $("speedStage").textContent = "正在测量 Ping 与抖动...";
         const res = await invoke("start_speedtest");
         $("stPing").textContent = res.ping_ms != null ? `${res.ping_ms} ms` : "-- ms";
         $("stJitter").textContent = res.jitter_ms != null ? `${res.jitter_ms} ms` : "-- ms";
@@ -785,6 +792,7 @@
         $("speedBigNum").textContent = res.download_mbps != null ? Number(res.download_mbps).toFixed(1) : "0.0";
         $("speedNote").textContent = res.note;
         $("speedStage").textContent = "测速完成";
+        renderNodes();
       } catch (e) {
         $("speedStage").textContent = "测速失败";
         showToast(String(e), "err");

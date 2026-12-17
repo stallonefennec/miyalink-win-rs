@@ -764,15 +764,28 @@ async fn probe_all_nodes(
     app: AppHandle,
     state: State<'_, AppState>,
 ) -> Result<Vec<ProxyNode>, String> {
-    let nodes = {
+    let (nodes, active_info) = {
         let guard = state.inner.lock().await;
-        guard.nodes.clone()
+        let active = guard
+            .session
+            .as_ref()
+            .map(|s| (s.node_id.clone(), s.listen_port, s.last_latency_ms));
+        (guard.nodes.clone(), active)
     };
 
     let mut handles = Vec::new();
     for node in nodes {
+        let active_clone = active_info.clone();
         handles.push(tokio::spawn(async move {
-            let ms = probe_node_tcp(&node).await;
+            let ms = match active_clone {
+                Some((ref active_id, port, last_ms)) if active_id == &node.id => {
+                    match probe_via_local_proxy(port, "https://www.gstatic.com/generate_204").await {
+                        Ok(proxy_ms) => Some(proxy_ms),
+                        Err(_) => probe_node_tcp(&node).await.or(last_ms),
+                    }
+                }
+                _ => probe_node_tcp(&node).await,
+            };
             (node.id, ms)
         }));
     }
@@ -784,20 +797,31 @@ async fn probe_all_nodes(
         }
     }
 
-    let updated = {
+    let (updated, ok_count) = {
         let mut guard = state.inner.lock().await;
         for (id, ms) in results {
             if let Some(n) = guard.nodes.iter_mut().find(|n| n.id == id) {
                 n.latency_ms = ms;
             }
+            if let Some(sess) = &mut guard.session {
+                if sess.node_id == id && ms.is_some() {
+                    sess.last_latency_ms = ms;
+                }
+            }
         }
         let _ = save_nodes(&guard.nodes);
-        guard.nodes.clone()
+        let ok = guard.nodes.iter().filter(|n| n.latency_ms.is_some()).count();
+        (guard.nodes.clone(), ok)
     };
 
     state
-        .push_log(Some(&app), "INFO", format!("已完成 {} 个节点 TCP 延迟探测", updated.len()))
+        .push_log(
+            Some(&app),
+            "INFO",
+            format!("已完成 {} 个节点延迟探测（{} 个可达）", updated.len(), ok_count),
+        )
         .await;
+    let _ = app.emit("miyalink:status", state.build_status().await);
     Ok(updated)
 }
 
@@ -840,8 +864,15 @@ async fn start_speedtest(
 
     if let Some(ping) = res.ping_ms {
         let mut guard = state.inner.lock().await;
-        if let Some(sess) = &mut guard.session {
+        let active_id = guard.session.as_mut().map(|sess| {
             sess.last_latency_ms = Some(ping);
+            sess.node_id.clone()
+        });
+        if let Some(id) = active_id {
+            if let Some(n) = guard.nodes.iter_mut().find(|n| n.id == id) {
+                n.latency_ms = Some(ping);
+            }
+            let _ = save_nodes(&guard.nodes);
         }
     }
 

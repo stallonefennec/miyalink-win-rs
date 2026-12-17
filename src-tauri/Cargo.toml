@@ -1,6 +1,6 @@
 [package]
 name = "miyalink"
-version = "0.6.1"
+version = "0.6.2"
 description = "MiyaLink Windows — Precision Rust + Tauri v2 Desktop Proxy Utility"
 authors = ["MiyaLink"]
 edition = "2021"

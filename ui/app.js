@@ -34,7 +34,7 @@
       last_latency_ms: null,
       hysteria_ready: false,
       hysteria_path: null,
-      version: "0.6.1",
+      version: "0.6.2",
     },
     settings: {
       listen_port: 7749,
@@ -152,7 +152,7 @@
 
   function renderStatus() {
     const st = state.status;
-    const ver = st.version || "0.6.1";
+    const ver = st.version || "0.6.2";
     $("sidebarVersion").textContent = `Windows · v${ver}`;
     $("aboutVersion").textContent = `v${ver}`;
 
